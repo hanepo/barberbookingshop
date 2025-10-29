@@ -12,16 +12,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user && password_verify($password, $user["password"])) {
-            // !!! THIS IS THE CRUCIAL LINE !!!
-            $_SESSION["client_id"] = $user["client_id"]; // Make sure you are setting 'client_id'
-
-            $_SESSION["first_name"] = $user["first_name"]; // Optional, but good for displaying name
-            $_SESSION["last_name"] = $user["last_name"];   // Optional
-            $_SESSION["client_email"] = $user["client_email"]; // Optional
+            // Set session variables for logged in user
+            $_SESSION["client_id"] = $user["client_id"];
+            $_SESSION["first_name"] = $user["first_name"];
+            $_SESSION["last_name"] = $user["last_name"];
+            $_SESSION["client_email"] = $user["client_email"];
 
             $_SESSION['success'] = "Login successful. Welcome " . $user['first_name'] . "!";
-            header("Location: index.php"); // Redirect to your main page
-            exit(); // Always exit after header redirect
+            header("Location: index.php");
+            exit();
         } else {
             $_SESSION['error'] = "Invalid email or password.";
             header("Location: login.php"); // Redirect back to login on error

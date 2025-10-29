@@ -189,7 +189,7 @@ session_start();
 
 <script>
 document.getElementById("appointment_form").addEventListener("submit", function(event) {
-    var isLoggedIn = <?php echo isset($_SESSION['user']) ? 'true' : 'false'; ?>;
+    var isLoggedIn = <?php echo isset($_SESSION['client_id']) ? 'true' : 'false'; ?>;
     if (!isLoggedIn) {
         event.preventDefault();
         alert("Please login to make an appointment.");

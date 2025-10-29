@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(findstr:*)",
+      "Bash(dir /B \"C:\\xampp\\htdocs\\NTBarbershop_Booking_System\\barbershop_app\\lib\\screens\")",
+      "Bash(curl:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
