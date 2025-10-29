@@ -19,6 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isLoading = false;
+  bool _obscurePassword = true;
 
   Future<void> _loginUser() async {
     if (_formKey.currentState!.validate()) {
@@ -117,8 +118,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 20),
                 TextFormField(
                   controller: _passwordController,
-                  decoration: _buildInputDecoration('Password'),
-                  obscureText: true,
+                  decoration: _buildPasswordInputDecoration('Password', _obscurePassword, () {
+                    setState(() {
+                      _obscurePassword = !_obscurePassword;
+                    });
+                  }),
+                  obscureText: _obscurePassword,
                   validator: (value) => value!.isEmpty
                       ? 'Password must be at least 6 characters'
                       : null,
@@ -170,6 +175,26 @@ class _LoginScreenState extends State<LoginScreen> {
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(30),
         borderSide: BorderSide.none,
+      ),
+    );
+  }
+
+  InputDecoration _buildPasswordInputDecoration(String label, bool obscureText, VoidCallback onToggle) {
+    return InputDecoration(
+      labelText: label,
+      labelStyle: const TextStyle(color: Colors.white70),
+      filled: true,
+      fillColor: Colors.white.withAlpha(25),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(30),
+        borderSide: BorderSide.none,
+      ),
+      suffixIcon: IconButton(
+        icon: Icon(
+          obscureText ? Icons.visibility_off : Icons.visibility,
+          color: Colors.white70,
+        ),
+        onPressed: onToggle,
       ),
     );
   }

@@ -16,7 +16,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _phoneController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
   bool _isLoading = false;
+  bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
 
   Future<void> _registerUser() async {
     if (!_formKey.currentState!.validate()) {
@@ -88,6 +91,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _phoneController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
@@ -147,11 +151,35 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const SizedBox(height: 16),
                 TextFormField(
                   controller: _passwordController,
-                  decoration: _buildInputDecoration('Password'),
-                  obscureText: true,
+                  decoration: _buildPasswordInputDecoration('Password', _obscurePassword, () {
+                    setState(() {
+                      _obscurePassword = !_obscurePassword;
+                    });
+                  }),
+                  obscureText: _obscurePassword,
                   validator: (value) => value!.length < 6
                       ? 'Password must be at least 6 characters'
                       : null,
+                  style: const TextStyle(color: Colors.white),
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _confirmPasswordController,
+                  decoration: _buildPasswordInputDecoration('Confirm Password', _obscureConfirmPassword, () {
+                    setState(() {
+                      _obscureConfirmPassword = !_obscureConfirmPassword;
+                    });
+                  }),
+                  obscureText: _obscureConfirmPassword,
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return 'Please confirm your password';
+                    }
+                    if (value != _passwordController.text) {
+                      return 'Passwords do not match';
+                    }
+                    return null;
+                  },
                   style: const TextStyle(color: Colors.white),
                 ),
                 const SizedBox(height: 30),
@@ -189,6 +217,26 @@ class _RegisterScreenState extends State<RegisterScreen> {
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(30),
         borderSide: BorderSide.none,
+      ),
+    );
+  }
+
+  InputDecoration _buildPasswordInputDecoration(String label, bool obscureText, VoidCallback onToggle) {
+    return InputDecoration(
+      labelText: label,
+      labelStyle: const TextStyle(color: Colors.white70),
+      filled: true,
+      fillColor: Colors.white.withOpacity(0.1),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(30),
+        borderSide: BorderSide.none,
+      ),
+      suffixIcon: IconButton(
+        icon: Icon(
+          obscureText ? Icons.visibility_off : Icons.visibility,
+          color: Colors.white70,
+        ),
+        onPressed: onToggle,
       ),
     );
   }
